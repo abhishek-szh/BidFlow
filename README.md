@@ -29,6 +29,12 @@ Leave that terminal open. When PostgreSQL is ready, open another terminal in the
 
 Open [BidFlow](http://127.0.0.1:8140) or [API docs](http://127.0.0.1:8140/docs). On later runs, start only the database and Uvicorn. Rebuild after editing React. The demo auctions use real deadlines and eventually close. Rerunning the seed skips existing reference IDs.
 
+## Try an auction
+
+Create a new RFQ with the default dates. Set the trigger window to 45 minutes and choose **Any bid**. Submit freight of 100, origin charges of 50 and destination charges of 20 for a single carrier. The total should be ₹170 and the deadline should move by five minutes. Submit a lower freight charge for the same carrier. Rankings should show one current offer, while All bids keeps both submissions.
+
+For a second experiment, choose **L1 change** on a new RFQ. The first bid establishes the leader. A later bid must replace that leader inside the window to extend the auction.
+
 ## Tests
 
 With PostgreSQL running and the frontend built, run the following. The browser test uses Microsoft Edge. Each test uses a separate PostgreSQL schema.
